@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-8">
+    <div class="bg-white p-4 rounded shadow-sm mb-4">
+      <p class="text-muted mb-1 text-uppercase small">{{ opportunity.get_category_display }}</p>
+      <h1 class="h3">{{ opportunity.title }}</h1>
+      <p class="text-muted">{{ opportunity.summary }}</p>
+
+      <div class="d-flex gap-4 my-3">
+        <div>
+          <p class="text-muted mb-0 small">Closing date</p>
+          <p class="fw-semibold">{{ opportunity.closing_date }}</p>
+        </div>
+
+        <div>
+          <p class="text-muted mb-0 small">Location</p>
+          <p class="fw-semibold">{{ opportunity.location|default:"Eastern Cape" }}</p>
+        </div>
+
+        <div>
+          <p class="text-muted mb-0 small">Slots available</p>
+          <p class="fw-semibold">{{ opportunity.slots }}</p>
+        </div>
+      </div>
+
+      <hr>
+
+      <p>{{ opportunity.description|linebreaks }}</p>
+
+      {% if opportunity.attachment %}
+        <a class="btn btn-outline-secondary mt-3" 
+           href="{{ opportunity.attachment.url }}" 
+           target="_blank">Download supporting document</a>
+      {% endif %}
+    </div>
+
+    {# ✅ SAFE, RECOMMENDED FIX — nested IF statements #}
+    {% if request.user.is_authenticated %}
+      {% if request.user.is_staff or request.user == opportunity.stakeholder %}
+        <div class="bg-white p-4 rounded shadow-sm mb-4">
+          <h2 class="h5 mb-3">Manage opportunity</h2>
+          <p>Status:
+            <span class="badge text-bg-secondary text-capitalize">
+              {{ opportunity.status }}
+            </span>
+          </p>
+          <a class="btn btn-outline-primary btn-sm" 
+             href="{% url 'portal:opportunity_update' opportunity.pk %}">
+             Edit opportunity
+          </a>
+        </div>
+      {% endif %}
+    {% endif %}
+    {# END FIX #}
+
+  </div>
+
+  <div class="col-lg-4">
+    <div class="bg-white p-4 rounded shadow-sm mb-3">
+      <h2 class="h5">Apply now</h2>
+
+      {% if applied %}
+        <p class="text-success mb-0">
+          You have applied to this opportunity. Track your status from your dashboard.
+        </p>
+      {% else %}
+        <p class="text-muted">Ready to commit? Attachments can be uploaded on your profile.</p>
+        <a class="btn btn-primary w-100" href="{% url 'portal:apply' opportunity.pk %}">
+          Submit application
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="bg-white p-4 rounded shadow-sm">
+      <h2 class="h6 text-uppercase text-muted">Contact</h2>
+
+      <p class="mb-1">{{ opportunity.stakeholder.get_full_name|default:opportunity.stakeholder.username }}</p>
+
+      {% if opportunity.contact_email %}
+        <p class="mb-1"><a href="mailto:{{ opportunity.contact_email }}">{{ opportunity.contact_email }}</a></p>
+      {% endif %}
+
+      {% if opportunity.contact_phone %}
+        <p class="mb-0"><a href="tel:{{ opportunity.contact_phone }}">{{ opportunity.contact_phone }}</a></p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

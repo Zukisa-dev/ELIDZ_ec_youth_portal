@@ -1,0 +1,509 @@
+/* Professional Color Palette */
+:root {
+  --primary-blue: #0056b3;
+  --primary-orange: #f5821f;
+  --secondary-blue: #0066cc;
+  --secondary-cyan: #00b4db;
+  --dark-navy: #0b3a5c;
+  --light-gray: #f8f9fa;
+  --text-dark: #1a1a1a;
+  --text-muted: #6c757d;
+  --white: #ffffff;
+  --success-green: #10b981;
+  --warning-orange: #f59e0b;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(135deg, #0056b3 0%, #0066cc 25%, #00b4db 50%, #0056b3 75%, #0066cc 100%) !important;
+  background-size: 400% 400% !important;
+  background-attachment: fixed !important;
+  animation: gradientShift 20s ease infinite !important;
+  color: var(--text-dark);
+  position: relative;
+  min-height: 100vh;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Background images with overlay */
+:root {
+  --bg-image: url("../images/lab-background.jpg");
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  background-image: var(--bg-image, url("../images/lab-background.jpg"));
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  opacity: var(--bg-opacity, 0.5);
+  transition: background-image 2s ease-in-out, opacity 2s ease-in-out;
+  display: none;
+}
+
+body.has-bg-images::before {
+  display: block;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.4), rgba(248, 249, 250, 0.5));
+  pointer-events: none;
+}
+
+.nav-brand-bg {
+  background: linear-gradient(135deg, rgba(0, 86, 179, 0.95), rgba(245, 130, 31, 0.9)) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  box-shadow: 0 4px 16px rgba(11, 58, 92, 0.2) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.hero {
+  background: linear-gradient(120deg, rgba(0, 86, 179, 0.9), rgba(0, 180, 219, 0.9)), url("../ELIDZ-STP%20LOGO.png") no-repeat right/contain;
+  border-radius: 1.4rem;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2.5rem, 4vw, 4rem);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../ELIDZ-STP%20LOGO.png");
+  background-repeat: no-repeat;
+  background-position: 92% 45%;
+  background-size: clamp(180px, 28vw, 320px);
+  opacity: 0.15;
+}
+
+.hero > .row {
+  position: relative;
+  z-index: 1;
+}
+
+.hero .display-heading {
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  line-height: 1.2;
+  color: #fff;
+}
+
+.hero p {
+  color: #eff8ff;
+}
+
+.stats-card {
+  background: rgba(255, 255, 255, 0.35) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 8px 32px rgba(11, 58, 92, 0.1),
+              inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+.opportunity-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 0.85rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: #fff;
+}
+
+.opportunity-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../ELIDZ-STP%20LOGO.png") no-repeat 110% 20%/120px;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.opportunity-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.opportunity-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.15);
+}
+
+.opportunity-card-title {
+  color: #0b3a5c;
+  font-weight: 600;
+}
+
+.btn-brand,
+.btn-brand-secondary {
+  position: relative;
+  padding-left: 3.2rem;
+  border: none;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.btn-brand {
+  background: linear-gradient(135deg, var(--primary-blue), var(--primary-orange)) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 24px rgba(0, 86, 179, 0.3) !important;
+  border: none !important;
+  transition: all 0.3s ease !important;
+}
+
+.btn-brand:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 86, 179, 0.4) !important;
+  color: #fff !important;
+}
+
+.btn-brand-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.btn-brand::before,
+.btn-brand-secondary::before {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  background: url("../ELIDZ-STP%20LOGO.png") no-repeat center/contain;
+  opacity: 0.85;
+}
+
+.site-footer {
+  background: rgba(11, 58, 92, 0.95) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  color: #d7e1f2;
+  padding: 3rem 0 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.site-footer a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+.site-footer .footer-heading {
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  color: #7ea6d4;
+}
+
+.site-footer .brand-mark {
+  max-width: 140px;
+}
+
+
+/* --- FIX BLURRY NUMBERS IN STATS CARD --- */
+.stats-card {
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.stats-card p,
+.stats-card strong,
+.stats-card h6,
+.stats-card .fs-3 {
+  color: #0f1f2f !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Professional Glass Effect for Opportunity Categories */
+.opportunity-category-card {
+  background: rgba(255, 255, 255, 0.3) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 32px rgba(11, 58, 92, 0.1),
+              inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  border-radius: 16px !important;
+}
+
+.opportunity-category-card.jobs,
+.opportunity-category-card.job {
+  background: linear-gradient(135deg, rgba(0, 86, 179, 0.25), rgba(255, 255, 255, 0.2)) !important;
+  border-color: rgba(0, 86, 179, 0.4) !important;
+  box-shadow: 0 8px 32px rgba(0, 86, 179, 0.15),
+              inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+.opportunity-category-card.bursaries,
+.opportunity-category-card.bursary {
+  background: linear-gradient(135deg, rgba(245, 130, 31, 0.25), rgba(255, 255, 255, 0.2)) !important;
+  border-color: rgba(245, 130, 31, 0.4) !important;
+  box-shadow: 0 8px 32px rgba(245, 130, 31, 0.15),
+              inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+.opportunity-category-card.internships,
+.opportunity-category-card.internship {
+  background: linear-gradient(135deg, rgba(0, 180, 219, 0.25), rgba(255, 255, 255, 0.2)) !important;
+  border-color: rgba(0, 180, 219, 0.4) !important;
+  box-shadow: 0 8px 32px rgba(0, 180, 219, 0.15),
+              inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+.opportunity-category-card.learnerships,
+.opportunity-category-card.learnership {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(255, 255, 255, 0.2)) !important;
+  border-color: rgba(16, 185, 129, 0.4) !important;
+  box-shadow: 0 8px 32px rgba(16, 185, 129, 0.15),
+              inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+.opportunity-category-card {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.opportunity-category-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.opportunity-category-card a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.opportunity-category-card a:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.opportunity-category-card p.fs-4 {
+  color: #0f1f2f !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+/* Professional Glass Effect for Opportunity Cards */
+.opportunity-card {
+  background: rgba(255, 255, 255, 0.3) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  box-shadow: 0 8px 32px rgba(11, 58, 92, 0.1),
+              inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  border-radius: 20px !important;
+}
+
+.opportunity-card[data-category="job"] {
+  background: linear-gradient(135deg, rgba(0, 86, 179, 0.2), rgba(255, 255, 255, 0.25)) !important;
+  border-color: rgba(0, 86, 179, 0.35) !important;
+  box-shadow: 0 8px 32px rgba(0, 86, 179, 0.12),
+              inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+.opportunity-card[data-category="bursary"] {
+  background: linear-gradient(135deg, rgba(245, 130, 31, 0.2), rgba(255, 255, 255, 0.25)) !important;
+  border-color: rgba(245, 130, 31, 0.35) !important;
+  box-shadow: 0 8px 32px rgba(245, 130, 31, 0.12),
+              inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+.opportunity-card[data-category="internship"] {
+  background: linear-gradient(135deg, rgba(0, 180, 219, 0.2), rgba(255, 255, 255, 0.25)) !important;
+  border-color: rgba(0, 180, 219, 0.35) !important;
+  box-shadow: 0 8px 32px rgba(0, 180, 219, 0.12),
+              inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+.opportunity-card[data-category="learnership"] {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(255, 255, 255, 0.25)) !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+  box-shadow: 0 8px 32px rgba(16, 185, 129, 0.12),
+              inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+.opportunity-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 12px 40px rgba(11, 58, 92, 0.2),
+              inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Ensure content is readable on transparent backgrounds */
+.opportunity-category-card p,
+.opportunity-card p,
+.opportunity-card h3,
+.opportunity-card a {
+  position: relative;
+  z-index: 1;
+}
+
+/* Ensure main content area is readable */
+main.container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Professional Glass Effect for White Cards */
+.bg-white {
+  background: rgba(255, 255, 255, 0.35) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  box-shadow: 0 8px 32px rgba(11, 58, 92, 0.1),
+              inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  border-radius: 16px !important;
+}
+
+/* Professional styling for sections */
+section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Professional Glass Morphism for Main Content */
+main.container {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.25) !important;
+  border-radius: 24px !important;
+  padding: 2.5rem !important;
+  margin-top: 1.5rem !important;
+  margin-bottom: 1.5rem !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  box-shadow: 0 8px 32px rgba(11, 58, 92, 0.12), 
+              inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Professional Button Styling */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue)) !important;
+  border: none !important;
+  box-shadow: 0 4px 16px rgba(0, 86, 179, 0.3) !important;
+  transition: all 0.3s ease !important;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--secondary-blue), var(--primary-blue)) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(0, 86, 179, 0.4) !important;
+}
+
+.btn-outline-primary {
+  border: 2px solid var(--primary-blue) !important;
+  color: var(--primary-blue) !important;
+  background: rgba(255, 255, 255, 0.3) !important;
+  backdrop-filter: blur(10px) !important;
+  transition: all 0.3s ease !important;
+}
+
+.btn-outline-primary:hover {
+  background: var(--primary-blue) !important;
+  color: white !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 86, 179, 0.3) !important;
+}
+
+/* Professional Alert Styling */
+.alert {
+  background: rgba(255, 255, 255, 0.4) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 16px rgba(11, 58, 92, 0.1) !important;
+}
+
+.alert-info {
+  background: linear-gradient(135deg, rgba(0, 180, 219, 0.2), rgba(255, 255, 255, 0.3)) !important;
+  border-color: rgba(0, 180, 219, 0.4) !important;
+  color: var(--dark-navy) !important;
+}
+
+.alert-success {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(255, 255, 255, 0.3)) !important;
+  border-color: rgba(16, 185, 129, 0.4) !important;
+  color: var(--dark-navy) !important;
+}
+
+.alert-warning {
+  background: linear-gradient(135deg, rgba(245, 130, 31, 0.2), rgba(255, 255, 255, 0.3)) !important;
+  border-color: rgba(245, 130, 31, 0.4) !important;
+  color: var(--dark-navy) !important;
+}
+
+.alert-danger {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(255, 255, 255, 0.3)) !important;
+  border-color: rgba(239, 68, 68, 0.4) !important;
+  color: var(--dark-navy) !important;
+}
+
+/* Professional Form Styling */
+.form-control, .form-select {
+  background: rgba(255, 255, 255, 0.4) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  border-radius: 8px !important;
+  transition: all 0.3s ease !important;
+}
+
+.form-control:focus, .form-select:focus {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border-color: var(--primary-blue) !important;
+  box-shadow: 0 0 0 0.2rem rgba(0, 86, 179, 0.25) !important;
+}
+
+/* Professional Table Styling */
+.table {
+  background: rgba(255, 255, 255, 0.3) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+.table thead {
+  background: rgba(0, 86, 179, 0.2) !important;
+  color: var(--dark-navy) !important;
+}
+
+.table tbody tr {
+  background: rgba(255, 255, 255, 0.2) !important;
+  transition: all 0.2s ease !important;
+}
+
+.table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.4) !important;
+  transform: scale(1.01);
+}

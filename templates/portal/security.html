@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-10">
+    <div class="bg-white rounded shadow-sm p-4">
+      <h1 class="h4 mb-3">Security & trust centre</h1>
+      <p>We take safeguarding youth data and opportunities seriously. The platform ships with the following controls:</p>
+      <ul>
+        <li>Role-based access: only vetted staff can approve opportunities, while stakeholders can only edit their own posts.</li>
+        <li>Encrypted passwords and secure session management using Django&rsquo;s hardened auth system.</li>
+        <li>File validation on every upload (allowed types: PDF/Word/Images, max 5MB) to prevent malware or oversized dumps.</li>
+        <li>Opportunity moderation workflow, ensuring every listing is human-reviewed before it becomes public.</li>
+        <li>HTTPS-ready deployment plan with CSRF protection and input sanitisation through Django forms.</li>
+      </ul>
+      <p class="mb-4">Next steps on the roadmap include optional two-factor authentication, reCAPTCHA on registrations, and automated anomaly detection to spot duplicate or suspicious activity.</p>
+      <h2 class="h5">Data handling</h2>
+      <p>All media is stored under segregated `user_docs/` and `opportunity_docs/` directories. Admins can trigger a data export through the Approvals page for reporting while maintaining audit trails.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

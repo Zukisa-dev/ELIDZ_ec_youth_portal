@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <p class="text-muted mb-1">Stakeholder workspace</p>
+    <h1 class="h4 mb-0">My opportunities</h1>
+  </div>
+  <a class="btn btn-primary" href="{% url 'portal:opportunity_create' %}">Add opportunity</a>
+</div>
+
+{% if opportunities %}
+  <div class="table-responsive bg-white rounded shadow-sm">
+    <table class="table align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Status</th>
+          <th>Closing date</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for opportunity in opportunities %}
+          <tr>
+            <td>{{ opportunity.title }}</td>
+            <td>{{ opportunity.get_category_display }}</td>
+            <td><span class="badge text-bg-secondary text-capitalize">{{ opportunity.status }}</span></td>
+            <td>{{ opportunity.closing_date }}</td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-outline-primary" href="{% url 'portal:opportunity_update' opportunity.pk %}">Edit</a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="alert alert-info">You have not published any opportunities yet. Start by clicking "Add opportunity".</div>
+{% endif %}
+{% endblock %}
+

@@ -1,0 +1,25 @@
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Subject: Password reset on localhost:8000
+From: noreply@ecyouthportal.za
+To: mabonazz@gmail.com
+Date: Thu, 27 Nov 2025 05:04:14 -0000
+Message-ID: <176421985437.19452.10423282660088801978@DESKTOP-MUQGD0G>
+
+
+You're receiving this email because you requested a password reset for your user account at localhost:8000.
+
+Please go to the following page and choose a new password:
+
+http://localhost:8000/accounts/reset/MQ/czwzn2-afa19da87ed45c05f98bd0f71137bc6c/
+
+In case you've forgotten, you are: Thabile@123
+
+Thanks for using our site!
+
+The localhost:8000 team
+
+
+
+-------------------------------------------------------------------------------

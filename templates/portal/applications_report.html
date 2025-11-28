@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <p class="text-muted mb-1">Admin reporting</p>
+    <h1 class="h4 mb-0">Applications report</h1>
+  </div>
+  <a class="btn btn-outline-secondary btn-sm" href="{% url 'portal:export_opportunities' %}">Download opportunities CSV</a>
+</div>
+
+<form method="get" class="row g-3 bg-white p-3 rounded shadow-sm mb-4">
+  <div class="col-md-4">
+    <label class="form-label small text-uppercase text-muted mb-1">Status</label>
+    <select class="form-select" name="status">
+      <option value="">All</option>
+      {% for value, label in status_options %}
+        <option value="{{ value }}" {% if value == status_filter %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label small text-uppercase text-muted mb-1">Category</label>
+    <select class="form-select" name="category">
+      <option value="">All</option>
+      {% for value, label in categories %}
+        <option value="{{ value }}" {% if value == category_filter %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-4 d-flex align-items-end">
+    <button class="btn btn-primary me-2" type="submit">Apply filters</button>
+    <a class="btn btn-outline-secondary" href="{% url 'portal:applications_report' %}">Reset</a>
+  </div>
+</form>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="bg-white p-3 rounded shadow-sm h-100">
+      <p class="small text-uppercase text-muted mb-2">Summary</p>
+      {% if summary %}
+        <ul class="list-group list-group-flush">
+          {% for row in summary %}
+            <li class="list-group-item d-flex justify-content-between">
+              <span class="text-capitalize">{{ row.status }}</span>
+              <span>{{ row.total }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted mb-0">No applications found for this filter.</p>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="bg-white p-3 rounded shadow-sm h-100">
+      <p class="small text-uppercase text-muted mb-2">Sample of latest applications (max 200)</p>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Youth</th>
+              <th>Opportunity</th>
+              <th>Stakeholder</th>
+              <th>Status</th>
+              <th>Applied</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for application in applications %}
+              <tr>
+                <td>{{ application.user.get_full_name|default:application.user.username }}</td>
+                <td>{{ application.opportunity.title }}</td>
+                <td>{{ application.opportunity.stakeholder.get_full_name|default:application.opportunity.stakeholder.username }}</td>
+                <td><span class="badge text-bg-secondary text-capitalize">{{ application.status }}</span></td>
+                <td>{{ application.applied_at|date:"M d, Y H:i" }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="5" class="text-muted">No applications to display.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

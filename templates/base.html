@@ -1,0 +1,179 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EC Youth Information Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}?v=2.2">
+  <style>
+    {% if request.resolver_match.url_name == 'home' %}
+    /* Gradient background for home page only */
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%) !important;
+      background-size: 400% 400% !important;
+      background-attachment: fixed !important;
+      animation: gradientShift 20s ease infinite !important;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    body::before {
+      display: none !important;
+    }
+    {% else %}
+    /* Background images for all other pages */
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%) !important;
+      background-size: 400% 400% !important;
+      background-attachment: fixed !important;
+    }
+    body::before {
+      display: block !important;
+      opacity: 0.5 !important;
+    }
+    {% endif %}
+  </style>
+</head>
+<body {% if request.resolver_match.url_name != 'home' %}class="has-bg-images"{% endif %}>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary nav-brand-bg shadow-sm">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="{% url 'portal:home' %}">
+      <img src="{% static 'ELIDZ-STP LOGO.png' %}" alt="ELIDZ-STP" height="65" class="me-2">
+      EC Youth Information Portal
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="{% url 'portal:sustainability' %}">Sustainability</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'portal:security' %}">Security</a></li>
+        {% if request.user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'accounts:dashboard' %}">Dashboard</a></li>
+          {% if request.user.role == 'stakeholder' %}
+            <li class="nav-item"><a class="nav-link" href="{% url 'portal:my_opportunities' %}">My Opportunities</a></li>
+          {% endif %}
+          {% if request.user.is_staff %}
+            <li class="nav-item"><a class="nav-link" href="{% url 'portal:review_queue' %}">Approvals</a></li>
+          {% endif %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'accounts:profile' %}">Profile</a></li>
+          <li class="nav-item">
+            <form method="post" action="{% url 'accounts:logout' %}">
+              {% csrf_token %}
+              <button class="btn btn-sm btn-outline-light ms-lg-3">Logout</button>
+            </form>
+          </li>
+        {% else %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'accounts:register' %}">Register</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+  {% if messages %}
+    <div class="mb-3">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer mt-auto">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <img class="brand-mark mb-3" src="{% static 'ELIDZ-STP LOGO.png' %}" alt="ELIDZ-STP">
+        <p class="small mb-0">Eastern Cape Youth Information Portal powered by the East London IDZ Science & Technology Park. Building pathways to jobs, bursaries and innovation.</p>
+      </div>
+      <div class="col-md-4">
+        <p class="footer-heading text-uppercase mb-2">Contact</p>
+        <p class="mb-1">☎ +27 (0)43 702 8200</p>
+        <p class="mb-1">✉ youthportal@elidz.co.za</p>
+        <p class="mb-1">📍 3rd Floor, ELIDZ HQ, 1 Upper Hanlon Rd, East London</p>
+        <p class="small mb-0">Office hours: 08:00 – 17:00 SAST</p>
+      </div>
+      <div class="col-md-4">
+        <p class="footer-heading text-uppercase mb-2">Quick links</p>
+        <ul class="list-unstyled small">
+          <li><a href="{% url 'portal:sustainability' %}">Sustainability plan</a></li>
+          <li><a href="{% url 'accounts:register' %}">Register as youth</a></li>
+          <li><a href="{% url 'accounts:register' %}?role=stakeholder">Become a stakeholder</a></li>
+          <li><a href="{% url 'accounts:login' %}">Admin & stakeholder login</a></li>
+        </ul>
+        <p class="small mb-0">&copy; {% now "Y" %} ELIDZ-STP Innovation Programme</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Cycle through background images using CSS custom properties (only on non-home pages)
+  (function() {
+    {% if request.resolver_match.url_name != 'home' %}
+    const images = [
+      "{% static 'images/lab-background.jpg' %}",
+      "{% static 'images/office-background.jpg' %}",
+      "{% static 'images/building-background.jpg' %}",
+      "{% static 'images/workshop-background.jpg' %}"
+    ];
+    let currentIndex = 0;
+    let loadedImages = [];
+    
+    // Preload images and only use ones that load successfully
+    function preloadImages() {
+      images.forEach((imgSrc, index) => {
+        const img = new Image();
+        img.onload = function() {
+          loadedImages.push(imgSrc);
+          if (loadedImages.length === 1) {
+            // First image loaded, set it as background
+            document.documentElement.style.setProperty('--bg-image', `url(${imgSrc})`);
+            const bodyBefore = window.getComputedStyle(document.body, '::before');
+            if (bodyBefore) {
+              document.documentElement.style.setProperty('--bg-opacity', '0.5');
+            }
+          }
+        };
+        img.onerror = function() {
+          console.log('Background image not found:', imgSrc);
+        };
+        img.src = imgSrc;
+      });
+    }
+    
+    function changeBackground() {
+      if (loadedImages.length > 0) {
+        const root = document.documentElement;
+        root.style.setProperty('--bg-image', `url(${loadedImages[currentIndex]})`);
+        currentIndex = (currentIndex + 1) % loadedImages.length;
+      }
+    }
+    
+    // Preload images first
+    preloadImages();
+    
+    // Change background every 10 seconds if images are loaded
+    setTimeout(function() {
+      if (loadedImages.length > 0) {
+        setInterval(changeBackground, 10000);
+      }
+    }, 2000);
+    {% endif %}
+  })();
+</script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

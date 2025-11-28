@@ -1,0 +1,359 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <p class="text-muted mb-1">Welcome back</p>
+    <h1 class="h3 mb-0">{{ request.user.get_full_name|default:request.user.username }}</h1>
+  </div>
+  {% if user_scope == 'stakeholder' %}
+    <a class="btn btn-primary" href="{% url 'portal:opportunity_create' %}">Post new opportunity</a>
+  {% elif user_scope == 'admin' %}
+    <div class="btn-group">
+      <a class="btn btn-outline-primary" href="{% url 'portal:review_queue' %}">Review queue</a>
+      <a class="btn btn-primary" href="{% url 'portal:export_opportunities' %}">Download report</a>
+    </div>
+  {% endif %}
+</div>
+
+{% if user_scope == 'admin' %}
+  <section class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="bg-white p-3 shadow-sm rounded">
+        <p class="text-muted mb-1">Total users</p>
+        <p class="fs-3 fw-bold">{{ total_users }}</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="bg-white p-3 shadow-sm rounded">
+        <p class="text-muted mb-1">Youth</p>
+        <p class="fs-3 fw-bold">{{ youth_count }}</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="bg-white p-3 shadow-sm rounded">
+        <p class="text-muted mb-1">Stakeholders</p>
+        <p class="fs-3 fw-bold">{{ stakeholder_count }}</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="bg-white p-3 shadow-sm rounded">
+        <p class="text-muted mb-1">Open opportunities</p>
+        <p class="fs-3 fw-bold">{{ open_opportunities }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="bg-white p-3 shadow-sm rounded">
+        <p class="text-muted mb-1">Active this week</p>
+        <p class="fs-3 fw-bold">{{ active_users_week }}</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="bg-white p-3 shadow-sm rounded">
+        <p class="text-muted mb-1">Never logged in</p>
+        <p class="fs-3 fw-bold">{{ never_logged_in }}</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="bg-white p-3 shadow-sm rounded">
+        <p class="text-muted mb-1">Visits today</p>
+        <p class="fs-3 fw-bold">{{ metrics.total_visits|default:0 }}</p>
+        <p class="small text-muted mb-0">Unique: {{ metrics.unique_visitors|default:0 }}</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="row g-4 mb-4">
+    <div class="col-lg-5">
+      <div class="bg-white rounded shadow-sm p-3 h-100">
+        <h2 class="h5 mb-3">Application funnel</h2>
+        {% if applications_summary %}
+          <ul class="list-group list-group-flush">
+            {% for row in applications_summary %}
+              <li class="list-group-item d-flex justify-content-between">
+                <strong class="text-capitalize">{{ row.status }}</strong>
+                <span>{{ row.total }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-muted">No activity yet.</p>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="bg-white rounded shadow-sm p-3 h-100">
+        <h2 class="h5 mb-3">Fresh sign-ups</h2>
+        <ul class="list-group list-group-flush">
+          {% for user in recent_signups %}
+            <li class="list-group-item d-flex justify-content-between">
+              <div>
+                <strong>{{ user.get_full_name|default:user.username }}</strong>
+                <span class="badge bg-light text-dark ms-2 text-capitalize">{{ user.role }}</span>
+              </div>
+              <small class="text-muted">{{ user.date_joined|date:"M d, H:i" }}</small>
+            </li>
+          {% empty %}
+            <li class="list-group-item text-muted">No recent registrations.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="bg-white rounded shadow-sm p-3 h-100">
+        <h2 class="h5 mb-3">Top locations</h2>
+        {% if location_breakdown %}
+          <ul class="list-group list-group-flush">
+            {% for row in location_breakdown %}
+              <li class="list-group-item d-flex justify-content-between">
+                <span>{{ row.location }}</span>
+                <strong>{{ row.total }}</strong>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-muted">No location data captured yet.</p>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="bg-white rounded shadow-sm p-3 h-100">
+        <h2 class="h5 mb-3">Recent logins</h2>
+        <ul class="list-group list-group-flush">
+          {% for user in recent_logins %}
+            <li class="list-group-item d-flex justify-content-between">
+              <span>{{ user.get_full_name|default:user.username }}</span>
+              <small class="text-muted">{{ user.last_login|date:"M d, H:i" }}</small>
+            </li>
+          {% empty %}
+            <li class="list-group-item text-muted">No login activity yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  {% if location_breakdown %}
+    <div class="bg-white rounded shadow-sm p-3 mt-4">
+      <h2 class="h5 mb-3">Location heatmap</h2>
+      <canvas id="locationChart" height="160"></canvas>
+    </div>
+  {% endif %}
+
+{% elif user_scope == 'stakeholder' %}
+  <section class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="bg-white p-3 shadow-sm rounded">
+        <p class="text-muted mb-1">Published</p>
+        <p class="fs-3 fw-bold">{{ opportunities|length }}</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="bg-white p-3 shadow-sm rounded">
+        <p class="text-muted mb-1">Pending approval</p>
+        <p class="fs-3 fw-bold">{{ pending_opportunities|length }}</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="bg-white p-3 shadow-sm rounded">
+        <p class="text-muted mb-1">Applications received</p>
+        <p class="fs-3 fw-bold">{{ applications|length }}</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="bg-white p-3 shadow-sm rounded">
+        <p class="text-muted mb-1">Awaiting response</p>
+        <p class="fs-3 fw-bold">{{ waiting_decisions }}</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="bg-white rounded shadow-sm p-3 h-100">
+        <h2 class="h5 mb-3">Opportunity status</h2>
+        <ul class="list-group list-group-flush">
+          {% for row in applications_summary %}
+            <li class="list-group-item d-flex justify-content-between">
+              <span class="text-capitalize">{{ row.status }}</span>
+              <span>{{ row.total }}</span>
+            </li>
+          {% empty %}
+            <li class="list-group-item text-muted">No applications yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="bg-white rounded shadow-sm p-3 h-100">
+        <h2 class="h5 mb-3">Latest applications</h2>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle">
+            <thead>
+              <tr>
+                <th>Youth</th>
+                <th>Opportunity</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for application in applications %}
+                <tr>
+                  <td>{{ application.user.get_full_name|default:application.user.username }}</td>
+                  <td>{{ application.opportunity.title }}</td>
+                  <td>
+                    <span class="badge text-bg-secondary text-capitalize">{{ application.status }}</span>
+                  </td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="3" class="text-muted">No applications yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded shadow-sm p-3 mt-4">
+    <h2 class="h5 mb-3">Opportunity performance</h2>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Pending</th>
+            <th>Approved</th>
+            <th>Rejected</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for opp in opportunities %}
+            <tr>
+              <td>{{ opp.title }}</td>
+              <td><span class="badge text-bg-secondary text-capitalize">{{ opp.status }}</span></td>
+              <td>{{ opp.pending_applications }}</td>
+              <td>{{ opp.approved_applications }}</td>
+              <td>{{ opp.rejected_applications }}</td>
+              <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'portal:opportunity_update' opp.pk %}">Update</a></td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="6" class="text-muted">No opportunities yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+{% else %}
+  <section class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="bg-white p-3 shadow-sm rounded">
+        <p class="text-muted mb-1">Pending</p>
+        <p class="fs-3 fw-bold">{{ status_counts.pending }}</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="bg-white p-3 shadow-sm rounded">
+        <p class="text-muted mb-1">Approved</p>
+        <p class="fs-3 fw-bold">{{ status_counts.approved }}</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="bg-white p-3 shadow-sm rounded">
+        <p class="text-muted mb-1">Rejected</p>
+        <p class="fs-3 fw-bold">{{ status_counts.rejected }}</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="bg-white rounded shadow-sm p-3 mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h5 mb-0">My applications</h2>
+          <a class="btn btn-outline-primary btn-sm" href="{% url 'portal:home' %}">Browse opportunities</a>
+        </div>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>Opportunity</th>
+                <th>Category</th>
+                <th>Applied</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for application in applications %}
+                <tr>
+                  <td><a href="{% url 'portal:opportunity_detail' application.opportunity.pk %}">{{ application.opportunity.title }}</a></td>
+                  <td>{{ application.opportunity.get_category_display }}</td>
+                  <td>{{ application.applied_at|date:"M d, Y" }}</td>
+                  <td><span class="badge text-bg-secondary text-capitalize">{{ application.status }}</span></td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="4" class="text-muted">No applications yet. Start with the curated list on the home page.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="bg-white rounded shadow-sm p-3 mb-4">
+        <h2 class="h5 mb-2">Opportunities still open</h2>
+        <p class="display-6 fw-bold">{{ unapplied_count }}</p>
+        <p class="text-muted small mb-0">Opportunities you have not yet applied to.</p>
+      </div>
+      <div class="bg-white rounded shadow-sm p-3">
+        <h2 class="h6 text-uppercase text-muted mb-3">Recommended for you</h2>
+        {% for opp in recommended %}
+          <div class="mb-3 pb-3 border-bottom">
+            <strong>{{ opp.title }}</strong>
+            <p class="small text-muted mb-1">{{ opp.get_category_display }} • Closes {{ opp.closing_date }}</p>
+            <a class="btn btn-sm btn-primary" href="{% url 'portal:opportunity_detail' opp.pk %}">View & apply</a>
+          </div>
+        {% empty %}
+          <p class="text-muted mb-0">You're all caught up. New opportunities will appear here.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}
+
+{% block extra_scripts %}
+{% if user_scope == 'admin' and location_breakdown %}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  {{ location_labels|json_script:"location-labels" }}
+  {{ location_totals|json_script:"location-totals" }}
+  <script>
+    const labels = JSON.parse(document.getElementById('location-labels').textContent);
+    const values = JSON.parse(document.getElementById('location-totals').textContent);
+    const canvas = document.getElementById('locationChart');
+    if (labels.length && canvas) {
+      new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Users',
+            data: values,
+            backgroundColor: '#f5821f'
+          }]
+        },
+        options: {
+          scales: { y: { beginAtZero: true, ticks: { precision:0 } } }
+        }
+      });
+    }
+  </script>
+{% endif %}
+{% endblock %}
